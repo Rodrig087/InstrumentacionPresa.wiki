@@ -1,6 +1,6 @@
 # Introducción
 
-La red de comunicación planteado para la recepción de datos de los diferentes dispositivos que conformaran la instrumentación de la Presa consta de dos partes: Una red de datos serial sobre bus RS485 que se encargará de comunicar los distintos sensores con el concentrador principal, y una red Ethernet que permitirá la comunicación de este con el sistema de monitoreo de la Presa mediante el protocolo Modbus TCP/IP.
+La red de comunicación planteada para la recepción de datos de los diferentes dispositivos que conformaran la instrumentación de la Presa consta de dos partes: Una red de datos serial sobre bus RS485 que se encargará de comunicar los distintos sensores con el concentrador principal, y una red Ethernet que permitirá la comunicación de este con el sistema de monitoreo de la Presa mediante el protocolo Modbus TCP/IP.
 
 # Comunicación serial
 

@@ -11,11 +11,15 @@ Para la comunicación serial se empezó por definir una arquitectura del tipo Ma
 * Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud.
 * Bajo ninguna circunstancia los dispositivos esclavos iniciaran una comunicación con el dispositivo maestro o los demás esclavos.
 
-## Entramado de datos
+## Formato de la trama de datos
 
-Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en su variacion ASCII, el cual esta explicado a detalle en la [web](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) oficial del protocolo; y consta de 3 elementos principales: El encabezamiento de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
+Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en su variacion ASCII (imagen), el cual esta explicado a detalle en la [web](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) oficial del protocolo; y consta de 3 elementos principales: El encabezamiento de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
 
 ![Trama de datos Modbus ASCII](https://i.imgur.com/ssJlHLN.jpg)
 
+El encabezamiento está compuesto por un único carácter “:” (3Ah) en tanto que el delimitador de final de trama está compuesto por los caracteres CR y LF (0Dh + 0Ah). Los datos a intercambiar están almacenados en una trama PDU de 4 bytes, la cual está compuesta por el código de dirección del dispositivo esclavo, el código de función y dos bytes de datos de carga útil. Finalmente la trama también dispone de un código de detección de errores encargado de verificar la integridad de los datos de la trama PDU. 
+
+     | Encabezado |                    PDU              |        CRC        |     End     |
+     |     :      | Dirección | Función | Data1 | Data2 | CRC_MSB | CRC_LSB |  CR  |  LF  |
 
 

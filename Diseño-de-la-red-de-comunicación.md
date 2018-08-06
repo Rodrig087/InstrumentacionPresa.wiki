@@ -19,7 +19,8 @@ Para el intercambio de mensajes de petición y respuesta entre los dispositivos 
 
 El encabezado está compuesto por un único caracter “:” (3Ah) en tanto que el delimitador de final de trama está compuesto por los caracteres CR y LF (0Dh + 0Ah). Los datos a intercambiar están almacenados en una trama [PDU](https://es.wikipedia.org/wiki/Unidad_de_datos_de_protocolo) de 4 bytes, la cual está compuesta por el código de dirección del dispositivo esclavo, el código de función y dos bytes de datos de carga útil. Finalmente la trama también dispone de un código de detección de errores de dos bytes, el cual es el encargado de verificar la integridad de los datos de la trama PDU. 
 
-     | Encabezado |                    PDU              |        CRC        |     Fin     |
-     |     :      | Dirección | Función | Data1 | Data2 | CRC_MSB | CRC_LSB |  CR  |  LF  |
+ | Encabezado |                    PDU              |        CRC        |      Fin     |
+ |   1 byte   |                  4 bytes            |      2 bytes      |    2 bytes   |
+ |     :      | Dirección | Función | Data1 | Data2 | CRC_MSB | CRC_LSB |  CR   |  LF  |
 
 

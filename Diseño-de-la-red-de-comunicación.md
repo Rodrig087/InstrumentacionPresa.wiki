@@ -40,5 +40,7 @@ El comportamiento del dispositivo maestro se puede explicar mediante los siguien
 * En unicast, el **“Tiempo de respuesta”** debe establecerse lo suficiente como para que cualquier esclavo procese la solicitud y devuelva la respuesta; en broadcast, el **"Retraso de respuesta"** debe ser lo suficientemente larga para que cualquier esclavo procese solo la solicitud y pueda recibir una nueva. Por lo tanto, el **"Retraso de respuesta"** debería ser más corta que el **"Tiempo de espera de respuesta"**. Normalmente, el **"Tiempo de espera de respuesta"** es de 1 segundo a varios segundos a 9600 bps; y el **"Retraso de respuesta"** es de 100 ms a 200 ms.
 
 ## Diagrama de estado del dispositivo esclavo
-El comportamiento del dispositivo maestro se puede explicar mediante los siguientes estados:
+El comportamiento de los dispositivos esclavos se puede explicar mediante los siguientes estados:
 * El estado "Inactivo" ocurre cuando no hay ninguna solicitud pendiente. Este es el estado inicial después del encendido. 
+* Cuando se recibe una solicitud, el esclavo verifica la trama antes de realizar la acción solicitada. Se pueden producir diferentes errores en esta etapa, como por ejemplo error de formato en la solicitud, acción no válida, etc.  En caso de error, se envía una respuesta al maestro con el código de error correspondiente.
+* Una vez que se ha completado la acción requerida y la solicitud haya sido del tipo unicast, se forma un mensaje de respuesta  y se la envía al maestro. Si el esclavo detecta un error en la integridad de los datos de la trama de petición, no se devuelve ninguna respuesta al maestro.

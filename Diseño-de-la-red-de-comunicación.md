@@ -13,7 +13,7 @@ Para la comunicación serial se empezó por definir una arquitectura del tipo Ma
 
 ## Entramado de datos
 
-Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en su variacion ASCII, el cual esta explicado a detalle en la [web (http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf)] oficial del protocolo; y consta de 3 elementos principales: El encabezamiento de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
+Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en su variacion ASCII, el cual esta explicado a detalle en la [web](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) oficial del protocolo; y consta de 3 elementos principales: El encabezamiento de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
 
 ![Trama de datos Modbus ASCII](https://i.imgur.com/ssJlHLN.jpg)
 

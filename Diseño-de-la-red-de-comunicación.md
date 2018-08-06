@@ -10,12 +10,12 @@ Para la comunicación serial se empezó por definir una arquitectura del tipo Ma
 * El dispositivo maestro solo puede iniciar una trasacción Modbus a la vez.
 * Las peticiones del maestro pueden ser del tipo unicast y broadcast.
 * Las solicitudes del tipo unicast son recibidas por todos los dispositivos esclavos pero serán atendidas y/o respondidas únicamente por los dispositivos que hayan sido identificados por su código de dirección. Los códigos de dirección están en el rango de 1 a 254. 
-* Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud.La dirección 0 esta reservada para las solicitudes de tipo broadcast.
+* Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud. La dirección 0 esta reservada para las solicitudes de tipo broadcast.
 * Bajo ninguna circunstancia los dispositivos esclavos iniciaran una comunicación con el dispositivo maestro o los demás esclavos.
 
 ## Formato de la trama de datos
 
-Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en su variacion ASCII (imagen), el cual esta explicado a detalle en la [web](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) oficial del protocolo; y consta de 4 elementos: El encabezado de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
+Para el intercambio de mensajes de petición y respuesta entre los dispositivos de la red, fue necesario establecer un formato de entramado de datos. El formato escogido fue inspirado en el modelo utilizado por el protocolo MODBUS over Serial Line en modo ASCII (imagen), el cual esta explicado a detalle en la [web](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) oficial del protocolo; y consta de 4 elementos: El encabezado de la trama, los datos a intercambiar, un código de comprobación de errores y el delimitador de final de trama.
 
 ![Trama de datos Modbus ASCII](https://i.imgur.com/ssJlHLN.jpg)
 
@@ -25,4 +25,17 @@ El encabezado está compuesto por un único caracter “:” (3Ah) en tanto que 
      |   1 byte   |                  4 bytes            |      2 bytes      |    2 bytes   |
      |     :      | Dirección | Función | Data1 | Data2 | CRC_MSB | CRC_LSB |  CR   |  LF  |
 
+
+## Algoritmo de detección de errores
+
+
+## Diagrama de estado del dispositivo maestro
+
+El comportamiento del dispositivo esclavo se puede explicar mediante los siguientes estados:
+* El estado **"Inactivo"** ocurre cuando no hay ninguna solicitud pendiente. Este es el estado inicial después del encendido. Una solicitud solo puede ser enviada en este estado. Después de enviar una solicitud, el maestro deja el estado **"Inactivo"** y no puede enviar una segunda solicitud al mismo tiempo.
+* Cuando se envía una solicitud del tipo unicast a un esclavo, el maestro entra en el estado **"Esperando respuesta"** y se inicia un **"Tiempo de espera de respuesta"**. Esto impide que el maestro permanezca indefinidamente en el estado **"Esperando respuesta"**. El valor del **“Tiempo de espera de respuesta”** dependerá de la aplicación.
+* Cuando se recibe una respuesta, el maestro la verificará antes de comenzar el procesamiento de datos. La verificación puede provocar algunos tipos de errores, como por ejemplo, una respuesta de un esclavo inesperado o un error en la trama recibida. En el caso de una respuesta recibida de un esclavo inesperado, el tiempo de espera de respuesta se seguirá ejecutando. En caso de que se detecte un error en la trama, se puede realizar un nuevo intento.
+* Si no se recibe respuesta, el tiempo de espera de respuesta vence y se genera un error. Luego, el maestro pasa al estado **"Inactivo"**, lo que permite volver a intentar la solicitud. El número máximo de reintentos dependerá de la configuración que se haga en el dispositivo maestro.
+* Cuando se envía una solicitud de tipo broadcast, los esclavos no responden; sin embargo, el maestro respeta una demora para permitir que cualquier esclavo procese la solicitud actual antes de enviar una nueva. Este retraso se llama **"Retraso de respuesta"**. Por lo tanto, el maestro tiene que esperar a que concluya este retraso antes de regresar al estado **"Inactivo"** y así poder enviar otra solicitud.
+* En unicast, el **“Tiempo de respuesta”** debe establecerse lo suficiente como para que cualquier esclavo procese la solicitud y devuelva la respuesta; en broadcast, el **"Retraso de respuesta"** debe ser lo suficientemente larga para que cualquier esclavo procese solo la solicitud y pueda recibir una nueva. Por lo tanto, el **"Retraso de respuesta"** debería ser más corta que el **"Tiempo de espera de respuesta"**. Normalmente, el **"Tiempo de espera de respuesta"** es de 1 segundo a varios segundos a 9600 bps; y el **"Retraso de respuesta"** es de 100 ms a 200 ms.
 

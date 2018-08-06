@@ -5,10 +5,12 @@ La red de comunicación planteada para la recepción de datos de los diferentes 
 # Comunicación serial
 
 Para la comunicación serial se empezó por definir una arquitectura del tipo Maestro-Esclavo, donde el concentrador principal cumple el papel del dispositivo maestro y los distintos sensores cumplen el papel de los dispositivos esclavos. La arquitectura planteada tiene las siguientes características:
+* La arquitectura admite un solo dispositivo maestro y hasta 254 esclavos.
 * El dispositivo maestro es quien inicia la comunicación con los dispositivos esclavos mediante tramas de petición.
+* El dispositivo maestro solo puede iniciar una trasacción Modbus a la vez.
 * Las peticiones del maestro pueden ser del tipo unicast y broadcast.
-* Las solicitudes del tipo unicast son recibidas por todos los dispositivos esclavos pero serán atendidas y/o respondidas únicamente por los dispositivos que hayan sido identificados por su código de dirección.
-* Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud.
+* Las solicitudes del tipo unicast son recibidas por todos los dispositivos esclavos pero serán atendidas y/o respondidas únicamente por los dispositivos que hayan sido identificados por su código de dirección. Los códigos de dirección están en el rango de 1 a 254. 
+* Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud.La dirección 0 esta reservada para las solicitudes de tipo broadcast.
 * Bajo ninguna circunstancia los dispositivos esclavos iniciaran una comunicación con el dispositivo maestro o los demás esclavos.
 
 ## Formato de la trama de datos

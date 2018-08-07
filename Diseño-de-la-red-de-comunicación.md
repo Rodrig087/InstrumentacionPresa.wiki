@@ -12,6 +12,7 @@ Para la comunicación serial se empezó por definir una arquitectura del tipo Ma
 * Las solicitudes del tipo unicast son recibidas por todos los dispositivos esclavos pero serán atendidas y/o respondidas únicamente por los dispositivos que hayan sido identificados por su código de dirección. Los códigos de dirección están en el rango de 1 a 254. 
 * Las solicitudes del tipo broadcast son recibidas por todos los dispositivos esclavos, y serán atendidas por todos ellos pero ninguno responderá la solicitud. La dirección 0 esta reservada para las solicitudes de tipo broadcast.
 * Bajo ninguna circunstancia los dispositivos esclavos iniciaran una comunicación con el dispositivo maestro o los demás esclavos.
+* Solo los dispositivos esclavos tienen códigos de dirección. Al existir un solo dispositivo maestro en la red este no necesita de código de dirección para ser identificado.
 
 ## Formato de la trama de datos
 

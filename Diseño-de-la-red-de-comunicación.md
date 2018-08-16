@@ -24,7 +24,7 @@ El encabezado está compuesto por un único caracter “:” (3Ah) en tanto que 
 
      | Encabezado |                        PDU                   |        CRC        |      Fin     |
      |   1 byte   |        2 bytes      |        n bytes         |      2 bytes      |    2 bytes   |
-     |     :      | Dirección | Función | Data1 | Data2 | Datan  | CRC_MSB | CRC_LSB |  CR   |  LF  |
+     |     :      | Dirección | Función | Data1 | Data2 | DataN  | CRC_MSB | CRC_LSB |  CR   |  LF  |
      |     0      |     1     |    2    |   3   |   4   |    n   |   n+3   |   n+4   |  n+5  |  n+6 |
 
 
